@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Player</title>
+
+<style>
+
+/* ✅ IMPORTANT (manamboatra overflow rehetra) */
+*{
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0; /* ❗ esorina margin default */
+  padding-top: 170px;
+  background-color: #44262689;
+}
+
+/* HEADER */
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%; /* ❗ soloina 98% */
+  border: 5px double red;
+  z-index: 1000;
+  background: blue;
+  border-radius: 0 0 25px 25px;
+  text-align: center;
+}
+
+/* PLAYER */
+.player{
+  text-align: center;
+  margin-top: 10px; /* ❗ tsy mila left 50px intsony */
+}
+
+/* BOXY */
+.boaty{
+  border: 9px double black;
+  background: #ca940089;
+  padding: 10px;
+}
+
+/* PLAYLIST BOX */
+.hira{
+  height: 200px;
+  padding: 10px;
+  border: 5px solid black;
+  overflow-y: auto;
+  background: #fff3;
+}
+
+/* LIST STYLE */
+#playlist{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#playlist li{
+  padding: 8px;
+  cursor: pointer;
+  border-bottom: 1px solid #000;
+}
+
+#playlist li:hover{
+  background: #35324381;
+}
+
+/* NOW PLAYING */
+.nowplaying{
+  margin-top: 10px;
+  padding: 10px;
+  background: black;
+  color: white;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+/* SECTIONS */
+.fizarana1, .fizaranaa, .fizarana4{
+  border: 5px solid black;
+  text-align: center;
+  padding: 10px;
+}
+
+.fizaranaa{
+  background: #eee;
+  border: 2px dashed gray;
+  height: 200px;
+  font-style: italic;
+  font-weight: bold;
+}
+
+/* FOOTER */
+footer{
+  margin-top: 10px;border :5px double red ;
+  background: black;
+  color: white;
+  font-size: 20px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius:0 0 20px 20px;
+}
+
+span{
+  color: red;
+  font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 style="color:white;">MUSIC PLAYER WEB</h1>
+</header>
+
+<!-- AUDIO CONTROLLER -->
+<div class="player">
+  <audio id="audio" controls></audio>
+</div>
+
+<div class="boaty">
+
+  <div class="fizarana1">🎵 BIENVENUE 🎵</div>
+
+  <!-- PLAYLIST -->
+  <div class="hira">
+
+    <p style="text-align:center;"><b>LISTE HIRA 🎤</b></p>
+
+    <ul id="playlist">
+      <li data-src="audio1.mp3">🎵 Hira 1</li>
+      <li data-src="audio2.mp3">🎵 Hira 2</li>
+      <li data-src="audio3.mp3">🎵 Hira 3</li>
+      <li data-src="audio4.mp3">🎵 Hira 4</li>
+      <li data-src="free.mp3">🎵 Free Song</li>
+      <li data-src="Tena namana.mp3">🎵 Tena Namana</li>
+      <li data-src="Dead.mp3">🎵 Dead</li>
+    </ul>
+
+    <div class="nowplaying" id="nowPlaying">
+      🎤 Tsy mbola misy hira mandeha
+    </div>
+
+  </div>
+
+  <br>
+
+  <div class="fizaranaa">BIENVENUE</div>
+
+  <br>
+  <div class="fizaranaa">BIENVENUE alahelo 😞</div><br>
+  <div class="fizaranaa">BIENVENUE alahelo 😞</div>
+  <br>
+
+  <div class="fizarana4">
+    🎤 TONONKIRA / CONTENT<br><br>
+
+    zany alina mangina!<br>
+    mapanembon'olon tiana<br>
+    mapisaintsaina lalina!<br>
+    zany nofy sasakalina!<br><br>
+
+    Jtm malalako ❤️<br>
+    Ny alahelo anao tsy tanako 🥺<br>
+    Bisou mamy be
+  </div>
+
+</div>
+
+<footer>
+  Test web nataoko &nbsp;&nbsp;<br>natomboka 
+  <span>Tsindrio 🎧</span>&nbsp;<p>christion alain ✍️ </p>&nbsp;tiko enao 💖 <br>message 
+</footer>
+
+<script>
+const audio = document.getElementById("audio");
+const items = document.querySelectorAll("#playlist li");
+const nowPlaying = document.getElementById("nowPlaying");
+
+items.forEach(item => {
+  item.addEventListener("click", () => {
+    const song = item.getAttribute("data-src");
+
+    audio.src = song;
+    audio.play();
+
+    nowPlaying.innerHTML = "🎤 Mandeha izao: " + item.innerText;
+  });
+});
+</script>
+
+</body>
+</html>
